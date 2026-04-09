@@ -380,12 +380,12 @@ export default function Home() {
 
           <motion.div {...inViewProps()} variants={stagger} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { name: "Window AC", desc: "Compact and cost-effective cooling for single rooms. Easy installation with minimal structural requirements.", icon: "❄" },
-              { name: "Split AC", desc: "Quiet indoor unit with separate outdoor compressor. Ideal for homes, offices, and retail spaces.", icon: "🌬" },
-              { name: "Package AC", desc: "All-in-one self-contained units delivering high-capacity cooling for medium to large commercial spaces.", icon: "📦" },
-              { name: "Centre Plant", desc: "Centralised air handling systems for large buildings, factories, and institutional complexes.", icon: "🏭" },
-              { name: "VRF Systems", desc: "Variable Refrigerant Flow technology for precise, zoned climate control across multi-room and multi-floor buildings.", icon: "🔄" },
-              { name: "VRB Systems", desc: "Variable Refrigerant Branch systems offering flexible, energy-efficient multi-zone climate management.", icon: "⚡" },
+              { name: "Window AC", desc: "Compact and cost-effective cooling for single rooms. Easy installation with minimal structural requirements." },
+              { name: "Split AC", desc: "Quiet indoor unit with separate outdoor compressor. Ideal for homes, offices, and retail spaces." },
+              { name: "Package AC", desc: "All-in-one self-contained units delivering high-capacity cooling for medium to large commercial spaces." },
+              { name: "Centre Plant", desc: "Centralised air handling systems for large buildings, factories, and institutional complexes." },
+              { name: "VRF Systems", desc: "Variable Refrigerant Flow technology for precise, zoned climate control across multi-room and multi-floor buildings." },
+              { name: "VRB Systems", desc: "Variable Refrigerant Branch systems offering flexible, energy-efficient multi-zone climate management." },
             ].map((product) => (
               <motion.div
                 key={product.name}
@@ -395,7 +395,7 @@ export default function Home() {
                 className="bg-background rounded-3xl p-8 border border-border/50 shadow-sm cursor-default"
               >
                 <motion.div
-                  className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mb-5 text-2xl"
+                  className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mb-5"
                   whileHover={{ scale: 1.15, rotate: 6 }}
                   transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 >
@@ -409,6 +409,61 @@ export default function Home() {
                 </div>
               </motion.div>
             ))}
+          </motion.div>
+
+          {/* Authorized Brands */}
+          <motion.div {...inViewProps()} variants={stagger} className="mt-12">
+            <motion.p variants={fadeUp} className="text-center text-sm font-semibold uppercase tracking-widest text-muted-foreground mb-8">
+              Authorized Channel Partners
+            </motion.p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
+              {[
+                {
+                  name: "Daikin",
+                  logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Daikin_logo.svg/320px-Daikin_logo.svg.png",
+                  desc: "World's leading air conditioning manufacturer. Daikin units are renowned for inverter technology, energy efficiency, and long-lasting reliability across residential and commercial applications.",
+                  badge: "Global Leader in Inverter AC",
+                },
+                {
+                  name: "Mitsubishi Electric",
+                  logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Mitsubishi_Electric_new_logo.svg/320px-Mitsubishi_Electric_new_logo.svg.png",
+                  desc: "Japanese precision engineering at its finest. Mitsubishi Electric air conditioners deliver whisper-quiet operation, advanced filtration, and industry-leading VRF/VRB solutions for large installations.",
+                  badge: "Precision Japanese Engineering",
+                },
+              ].map((brand) => (
+                <motion.div
+                  key={brand.name}
+                  variants={fadeUp}
+                  whileHover={{ y: -8, boxShadow: "0 24px 48px -8px rgba(54,116,160,0.2)" }}
+                  transition={{ type: "spring", stiffness: 300, damping: 24 }}
+                  className="bg-background rounded-3xl p-8 border-2 border-primary/20 shadow-sm cursor-default relative overflow-hidden"
+                >
+                  <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold border border-primary/20">
+                    {brand.badge}
+                  </div>
+                  <motion.div
+                    className="h-14 flex items-center mb-6"
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                  >
+                    <img
+                      src={brand.logo}
+                      alt={`${brand.name} logo`}
+                      className="h-10 w-auto object-contain"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).style.display = "none";
+                      }}
+                    />
+                  </motion.div>
+                  <h3 className="text-xl font-bold text-foreground mb-3">{brand.name}</h3>
+                  <p className="text-muted-foreground leading-relaxed text-sm">{brand.desc}</p>
+                  <div className="mt-5 pt-5 border-t border-border/50 flex items-center gap-2 text-primary text-sm font-semibold">
+                    <ShieldCheck className="w-4 h-4" />
+                    Authorized Service &amp; Supply Partner
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </motion.div>
 
           <motion.div
