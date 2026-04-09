@@ -200,7 +200,13 @@ export default function Home() {
         className={`fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b transition-shadow duration-300 ${scrolled ? "border-border/50 shadow-md shadow-black/5" : "border-transparent"}`}
       >
         <div className="container mx-auto px-4 md:px-6 h-20 flex items-center justify-between">
-          <motion.div className="flex items-center gap-3" whileHover={{ scale: 1.03 }} transition={{ type: "spring", stiffness: 400, damping: 24 }}>
+          <motion.div
+            className="flex items-center gap-3 cursor-pointer"
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            transition={{ type: "spring", stiffness: 400, damping: 24 }}
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          >
             <div className="w-12 h-12 rounded-lg overflow-hidden bg-white flex items-center justify-center border border-border/50 shadow-sm">
               <img src={logoPath} alt="Rai Air Conditioner Logo" className="w-full h-full object-contain" />
             </div>
@@ -210,7 +216,7 @@ export default function Home() {
             </div>
           </motion.div>
           <div className="hidden md:flex items-center gap-8">
-            {["About", "Services", "Team", "Clients"].map((link) => (
+            {["About", "Products", "Services", "Team", "Clients"].map((link) => (
               <motion.a
                 key={link}
                 href={`#${link.toLowerCase()}`}
@@ -357,6 +363,71 @@ export default function Home() {
               />
             </motion.div>
           </div>
+        </div>
+      </section>
+
+      {/* ── Products ── */}
+      <section id="products" className="py-24 bg-primary/5 border-y border-border/50">
+        <div className="container mx-auto px-4 md:px-6">
+          <motion.div {...inViewProps()} variants={stagger} className="text-center max-w-3xl mx-auto mb-16">
+            <motion.h2 variants={fadeUp} className="text-3xl md:text-5xl font-bold mb-6 text-foreground">
+              Our <span className="text-primary">Products</span>
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-lg text-muted-foreground">
+              We supply, install, and service the full spectrum of air conditioning systems — from compact window units to large-scale central plants for industrial facilities.
+            </motion.p>
+          </motion.div>
+
+          <motion.div {...inViewProps()} variants={stagger} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              { name: "Window AC", desc: "Compact and cost-effective cooling for single rooms. Easy installation with minimal structural requirements.", icon: "❄" },
+              { name: "Split AC", desc: "Quiet indoor unit with separate outdoor compressor. Ideal for homes, offices, and retail spaces.", icon: "🌬" },
+              { name: "Package AC", desc: "All-in-one self-contained units delivering high-capacity cooling for medium to large commercial spaces.", icon: "📦" },
+              { name: "Centre Plant", desc: "Centralised air handling systems for large buildings, factories, and institutional complexes.", icon: "🏭" },
+              { name: "VRF Systems", desc: "Variable Refrigerant Flow technology for precise, zoned climate control across multi-room and multi-floor buildings.", icon: "🔄" },
+              { name: "VRB Systems", desc: "Variable Refrigerant Branch systems offering flexible, energy-efficient multi-zone climate management.", icon: "⚡" },
+            ].map((product) => (
+              <motion.div
+                key={product.name}
+                variants={fadeUp}
+                whileHover={{ y: -8, boxShadow: "0 24px 48px -8px rgba(54,116,160,0.18)" }}
+                transition={{ type: "spring", stiffness: 300, damping: 24 }}
+                className="bg-background rounded-3xl p-8 border border-border/50 shadow-sm cursor-default"
+              >
+                <motion.div
+                  className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mb-5 text-2xl"
+                  whileHover={{ scale: 1.15, rotate: 6 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                >
+                  <Fan className="w-7 h-7 text-primary" />
+                </motion.div>
+                <h3 className="text-xl font-bold text-foreground mb-3">{product.name}</h3>
+                <p className="text-muted-foreground leading-relaxed text-sm">{product.desc}</p>
+                <div className="mt-5 pt-5 border-t border-border/50 flex items-center gap-2 text-primary text-sm font-semibold">
+                  <CheckCircle2 className="w-4 h-4" />
+                  Supply, Installation &amp; Maintenance
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+
+          <motion.div
+            {...inViewProps()}
+            variants={fadeUp}
+            className="mt-12 text-center"
+          >
+            <motion.div
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+              className="inline-block"
+            >
+              <Button size="lg" variant="outline" className="rounded-full h-14 px-8 text-base" asChild>
+                <a href="#contact" className="flex items-center gap-2">
+                  Get a Product Quote <ArrowRight className="w-5 h-5" />
+                </a>
+              </Button>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 
