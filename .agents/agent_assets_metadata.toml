@@ -1,0 +1,26 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "Zu70xOE6vfbjbnj0lIRnJ"
+uri = "file://artifacts/rai-ac-website/public/images/hero-hvac.png"
+type = "image"
+title = "Commercial HVAC installation on rooftop"
+
+[[generated]]
+id = "ZzVOtYEBdWcjY7NNevF7V"
+uri = "file://artifacts/rai-ac-website/public/images/tech-repair.png"
+type = "image"
+title = "HVAC technician repairing split AC"
+
+[[generated]]
+id = "qxc30dyENpCGr60bWPvm4"
+uri = "file://artifacts/rai-ac-website/public/images/vrf-system.png"
+type = "image"
+title = "Modern VRF air conditioning system"
+
+[[generated]]
+id = "Hmy2IOC6xGebm_6bdGxCr"
+uri = "file://artifacts/rai-ac-website/public/images/team-photo.png"
+type = "image"
+title = "Professional HVAC technician team"
