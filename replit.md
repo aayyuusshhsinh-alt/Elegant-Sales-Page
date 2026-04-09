@@ -25,3 +25,7 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - `pnpm --filter @workspace/api-server run dev` — run API server locally
 
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
+
+## Artifacts
+
+- **rai-ac-website** (`/`) — Landing page for Rai Air Conditioner Pvt. Ltd. Built with React + Vite + Framer Motion. Features parallax hero, animated stat counters, scroll-triggered reveals on all sections, spring hover effects on cards/buttons/nav, floating badge animation, and a scroll-to-top button.
