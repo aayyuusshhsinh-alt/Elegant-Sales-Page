@@ -207,9 +207,12 @@ export default function Home() {
             transition={{ type: "spring", stiffness: 400, damping: 24 }}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           >
-            <div className="w-12 h-12 rounded-lg overflow-hidden bg-white flex items-center justify-center border border-border/50 shadow-sm">
-              <img src={logoPath} alt="Rai Air Conditioner Logo" className="w-full h-full object-contain" />
-            </div>
+            <img
+              src={logoPath}
+              alt="Rai Air Conditioner Logo"
+              className="w-12 h-12 object-contain"
+              style={{ mixBlendMode: "multiply" }}
+            />
             <div>
               <h1 className="font-bold text-lg md:text-xl text-primary tracking-tight leading-none">Rai Air Conditioner</h1>
               <p className="text-xs text-muted-foreground font-medium tracking-wide uppercase">Pvt. Ltd.</p>
@@ -738,9 +741,12 @@ export default function Home() {
           >
             <motion.div variants={fadeUp} className="col-span-1 lg:col-span-2">
               <motion.div className="flex items-center gap-3 mb-6" whileHover={{ x: 4 }} transition={{ type: "spring", stiffness: 300, damping: 24 }}>
-                <div className="w-12 h-12 rounded-lg bg-white flex items-center justify-center p-1">
-                  <img src={logoPath} alt="Logo" className="w-full h-full object-contain" />
-                </div>
+                <img
+                  src={logoPath}
+                  alt="Logo"
+                  className="w-12 h-12 object-contain"
+                  style={{ mixBlendMode: "screen" }}
+                />
                 <div>
                   <h4 className="font-bold text-xl tracking-tight leading-none text-white">Rai Air Conditioner</h4>
                   <p className="text-xs text-white/60 font-medium uppercase tracking-widest mt-1">Pvt. Ltd.</p>
